@@ -1,0 +1,798 @@
+/* Front page: paper tiles standing in a grey frame of hexagonal sockets, warm light under whatever floats.
+   Layout: one flat-top hexagon lattice, filled in the middle columns, empty sockets out to both sides. */
+:root {
+  /* Sandstone theme, the light default; ThemePicker.jsx overwrites these when another theme is chosen. */
+  --frame: hsl(32 17% 57%); /* the lines between tiles: the top of the frame */
+  --frame-rim: hsl(32 22% 69%);
+  --paper: #faf5ec;
+  --rim: rgb(255 255 255 / 0.6);
+  --ink: #2a2018;
+  --ink-soft: #6f5f50;
+  --on-frame: #2a2018;
+  --light: #ff9a3c;
+  --light-ink: #b0560a;
+  --side-hs: 32 22%;
+  --side-l: 80%;
+  --wall-hs: 24 24%;
+  --wall-l: 28%;
+  --paper-open: #f9fafb; /* background of the pages a hexagon opens into */
+  --font-display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+}
+
+/* No rubber-band scrolling past the top or bottom: it showed bare frame where the grid stops. */
+html {
+  overscroll-behavior: none;
+}
+
+html,
+body {
+  background: var(--frame);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Windows ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* no background of its own: the scene drawn by index.html shows through until the layers load */
+  filter: var(--scene-filter, none);
+  pointer-events: none;
+}
+.scene img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  will-change: transform;
+}
+.sockets {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.frame {
+  fill: var(--frame);
+}
+.socket-glare {
+  fill: rgb(255 255 255 / 0.13);
+}
+.socket-rim {
+  fill: none;
+  stroke: var(--frame-rim);
+  stroke-width: 1.5;
+}
+
+/* ---------- Name tile ---------- */
+.name-tile {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+}
+.name-shape {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 10px;
+  overflow: visible;
+}
+.tile-top {
+  fill: var(--paper);
+  stroke: var(--rim);
+  stroke-width: 2;
+}
+.hi {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font: 700 calc(var(--R) * 0.44px) / 1 var(--font-body);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.name-text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--R) * 0.085px);
+  text-align: center;
+}
+.name-text h1 {
+  margin: 0;
+  font: 700 calc(var(--R) * 0.4px) / 1 var(--font-body);
+  letter-spacing: -0.01em;
+}
+.tagline {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: calc(var(--R) * 0.128px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.cols-2 .name-text h1 {
+  font-size: calc(var(--R) * 0.285px);
+  white-space: nowrap;
+}
+.cols-2 .hi {
+  font-size: calc(var(--R) * 0.4px);
+}
+.cols-2 .tagline {
+  font-size: calc(var(--R) * 0.15px);
+  line-height: 1.35;
+}
+
+/* Three rows: LinkedIn, then X and CV, then Contact. */
+.links {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  justify-items: start;
+  gap: calc(var(--R) * 0.03px) calc(var(--R) * 0.16px);
+}
+.links .link:first-child,
+.links .link:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.name-tile > .links {
+  position: absolute;
+}
+.name-tile > .links .link {
+  font-size: calc(var(--R) * 0.105px);
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.2em 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink);
+  font: 600 calc(var(--R) * 0.118px) / 1.2 var(--font-display);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+/* Phones: larger, with more room around each link, so they are easy to hit with a thumb. */
+.cols-2 .name-tile > .links {
+  gap: calc(var(--R) * 0.05px) calc(var(--R) * 0.24px);
+}
+.cols-2 .name-tile > .links .link {
+  padding: 0.45em 0.15em;
+  font-size: calc(var(--R) * 0.15px);
+}
+.link svg {
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--light-ink);
+}
+.link:hover,
+.link:focus-visible {
+  border-bottom-color: var(--light);
+  outline: none;
+}
+
+/* ---------- Grid ---------- */
+/* Category name, written on the widened line above its band of tiles. */
+.cat {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: var(--on-frame);
+  font: 700 calc(var(--R) * 0.15px) / 1 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cells {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Only the hexagon-shaped link takes the pointer, so corners of the square box never steal a hover. */
+.cell {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+/* A tile is only set up for 3D while it is lifted (and for the moment it takes to settle back).
+   At rest it is drawn flat, as part of the page: a tile that is always in 3D is kept by the
+   browser as a separate picture, which lands a pixel off from the frame while the page scrolls. */
+.cell,
+.tilt-a {
+  transition-behavior: allow-discrete;
+}
+.cell {
+  transition: perspective 0s 0.6s;
+}
+
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  clip-path: var(--hex);
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tilt-a,
+.tilt-b,
+.slab,
+.plaque {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* The lift is two hinges: the plaque first swings up from its top edge (bottom rises),
+   then levels out around its raised bottom edge (top follows). */
+.tilt-a {
+  transform-origin: 50% 0;
+  transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1), transform-style 0s 0.6s;
+}
+.tilt-b {
+  transform-origin: 50% 100%;
+  transition: transform 0.55s cubic-bezier(0.3, 0.6, 0.25, 1);
+}
+
+.side {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+.plaque {
+  background: var(--paper);
+  color: var(--ink);
+  clip-path: var(--hex);
+}
+
+.plaque-top {
+  position: absolute;
+  inset: 0 0 50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--R) * 0.03px);
+  padding: 9% 19% 2%;
+  text-align: center;
+}
+
+.title {
+  font: 600 calc(var(--R) * 0.165px) / 1.05 var(--font-display);
+  text-wrap: balance;
+}
+
+.plaque-img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: none;
+  height: 50%;
+  object-fit: cover;
+}
+
+.rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.rim path {
+  fill: none;
+  stroke: var(--rim);
+  stroke-width: 3;
+}
+
+/* Light under the plaque: a blurred amber hexagon left on the ground (see App.jsx). */
+.glow {
+  position: absolute;
+  inset: calc(var(--glow-pad) * -1);
+  background: var(--glow-img) center / 100% 100% no-repeat;
+  translate: 0 var(--thick); /* the light lies on the frame, the tile top stands above it */
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.45s ease;
+}
+
+/* Floating */
+@media (hover: hover) {
+  .cell:hover {
+    z-index: 5;
+    perspective: 900px;
+    transition-delay: 0s;
+  }
+  .cell:hover .tilt-a {
+    transform: translateY(-5px) rotateX(9deg);
+    transform-style: preserve-3d;
+    transition-delay: 0s;
+  }
+  .cell:hover .tilt-b {
+    transform: rotateX(-9deg);
+    transition-delay: 0.14s;
+  }
+  .cell:hover .glow {
+    opacity: 0.95;
+    transform: translateY(5px) scale(1.06);
+    transition-delay: 0.08s;
+  }
+  .cell:hover .slab {
+    animation: bob 2.8s ease-in-out 0.7s infinite;
+  }
+}
+.cell:has(.hit:focus-visible) {
+  z-index: 5;
+  perspective: 900px;
+  transition-delay: 0s;
+}
+.cell:has(.hit:focus-visible) .tilt-a {
+  transform: translateY(-5px) rotateX(9deg);
+  transform-style: preserve-3d;
+  transition-delay: 0s;
+}
+.cell:has(.hit:focus-visible) .tilt-b {
+  transform: rotateX(-9deg);
+  transition-delay: 0.14s;
+}
+.cell:has(.hit:focus-visible) .glow {
+  opacity: 0.95;
+  transform: translateY(5px) scale(1.06);
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------- Piles ---------- */
+/* A category is a stack of tiles under a cover with its name. Resting the pointer on it (or a
+   click) drops the cover and sends the tiles out to their own cells. */
+.pile {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+.pile-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  transition: translate 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.pile-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--R) * 0.05px);
+  color: var(--ink);
+  text-align: center;
+  transition: translate 0.45s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.pile-cover .pile-layer {
+  transition: none;
+}
+.pile-name {
+  position: relative;
+  padding: 0 14%;
+  font: 700 calc(var(--R) * 0.2px) / 1.05 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.pile-hit {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  clip-path: var(--hex);
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pile:has(.pile-hit:focus-visible) .pile-cover .tile-top {
+  stroke: var(--light);
+  stroke-width: 3;
+}
+.pile.is-fast .pile-layer,
+.pile.is-fast .pile-cover {
+  transition-duration: 0.14s;
+}
+
+/* A tile that belongs to a pile: stowed under the cover, or flown out to its own cell. */
+.cell.piled {
+  transition:
+    translate 0.52s cubic-bezier(0.2, 1.2, 0.35, 1) var(--delay),
+    scale 0.52s cubic-bezier(0.2, 1.2, 0.35, 1) var(--delay),
+    opacity 0.12s linear var(--delay);
+}
+.cell.piled.is-stowed {
+  translate: var(--fx) var(--fy);
+  scale: 0.86;
+  opacity: 0;
+  /* going back: all together, and fade only once it is under the cover again */
+  transition:
+    translate 0.3s cubic-bezier(0.4, 0, 0.6, 1),
+    scale 0.3s cubic-bezier(0.4, 0, 0.6, 1),
+    opacity 0.1s linear 0.24s;
+}
+.cell.piled.is-fast {
+  transition-duration: 0.16s, 0.16s, 0.05s;
+  transition-delay: 0s;
+}
+
+/* Slam: straight down, fast, with a thud and a ring of light thrown outwards. */
+.cell.is-slam {
+  z-index: 5;
+}
+.cell.cell.is-slam .tilt-a,
+.cell.cell.is-slam .tilt-b {
+  transform: none;
+  transition: transform 0.09s cubic-bezier(0.6, 0, 1, 0.5);
+  transition-delay: 0s;
+}
+.cell.cell.is-slam .slab {
+  animation: thud 0.34s cubic-bezier(0.2, 0.9, 0.3, 1) 0.07s both;
+}
+.cell.cell.is-slam .glow {
+  animation: shock 0.5s ease-out 0.07s both;
+}
+
+@keyframes thud {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes shock {
+  0% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+/* The opening hexagon: grows from the plaque until it is the next page's background. */
+.expander {
+  position: fixed;
+  z-index: 50;
+  background: var(--paper-open);
+  clip-path: var(--hex);
+  pointer-events: none;
+  animation: expand 0.5s cubic-bezier(0.55, 0, 0.9, 0.45) 0.08s both;
+}
+@keyframes expand {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(var(--scale));
+  }
+}
+
+/* The lift, slam and opening are short and only happen on the visitor's own hover or click, so they
+   also run with reduced motion (Windows "animation effects" off). Only the endless bob is dropped. */
+@media (prefers-reduced-motion: reduce) {
+  .cell .slab {
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ---------- Theme picker ---------- */
+.theme {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 60;
+}
+.theme-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 0 hsl(var(--side-hs) var(--side-l)), 0 6px 14px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+.theme-button:focus-visible,
+.theme-option:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 2px;
+}
+.theme-panel {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(290px, calc(100vw - 28px));
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.35);
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.theme-option:hover,
+.theme-option[aria-checked="true"] {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.swatch {
+  flex: none;
+  width: 72px;
+  height: 46px;
+  border-radius: 6px;
+}
+.theme-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.theme-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.theme-used {
+  color: var(--light-ink);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.theme-note {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+/* ---------- Message box ---------- */
+/* A speech-bubble button fixed to the bottom right corner; it opens a small chat window. */
+.msg {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 60;
+}
+.msg-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 0 hsl(var(--side-hs) var(--side-l)), 0 6px 14px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+.msg-button svg {
+  color: var(--light-ink);
+}
+.msg-panel {
+  position: absolute;
+  right: 0;
+  bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(340px, calc(100vw - 28px));
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.35);
+  transform-origin: 100% 100%;
+  animation: msg-pop 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes msg-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+.msg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.msg-head h2 {
+  margin: 0;
+  font: 700 1.05rem / 1.2 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.msg-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.msg-close:hover {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.msg-form,
+.msg-done {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* What I "say" in the chat: a bubble with its tail at the bottom left. */
+.msg-bubble {
+  align-self: flex-start;
+  max-width: 92%;
+  margin: 0 0 2px;
+  padding: 9px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.msg-field {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  color: var(--ink);
+  font: 400 1rem / 1.35 var(--font-body); /* 16px: smaller text makes iPhones zoom in on the field */
+  resize: vertical;
+}
+.msg-field::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.85;
+}
+.msg-field:focus {
+  border-color: var(--light);
+  outline: none;
+  box-shadow: none;
+}
+.msg-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.msg-send,
+.msg-book,
+.msg-again {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  font: 600 1rem / 1 var(--font-display);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.msg-send {
+  align-self: flex-end;
+  background: var(--light);
+  color: #2a2018;
+}
+.msg-send:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.msg-book,
+.msg-again {
+  align-self: flex-start;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  background: none;
+  color: var(--ink);
+}
+.msg-book svg {
+  color: var(--light-ink);
+}
+.msg-error {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.msg-error button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--light-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.msg-call {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.msg-call p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.msg-call strong {
+  color: var(--ink);
+}
+.msg-button:focus-visible,
+.msg-close:focus-visible,
+.msg-send:focus-visible,
+.msg-book:focus-visible,
+.msg-again:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 2px;
+}

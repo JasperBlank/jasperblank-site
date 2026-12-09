@@ -17,11 +17,47 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Jasper Blank: robotics engineer moving into AI safety" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/assets/index-hW6Ji-bp.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Br3bnt18.css">
+
+    <!-- The background as it looks at the top of the page, drawn by the HTML itself so it is there
+         from the first frame, before the page script has loaded. A 28-pixel copy of the far layer
+         sits inside this file; the small layers load over it; the page script then draws its own
+         scene on top in exactly the same place and removes this one. The widths repeat the
+         sizing in Scene (src/App.jsx): keep the two in step. -->
+    <style>
+      /* The scrollbar is there from the start: if it appeared later the page would get narrower
+         and every tile would move. */
+      html { background: #d6e8de; overflow-y: scroll; }
+      #first {
+        position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+        filter: var(--scene-filter, none);
+        background: #d6e8de url("data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwBACdASocACAAPxF2rlAsJ6QisBgMAYAiCWUAxNgOF+vcNP2L8DYoP412KCdeqAAA/pCXE1/0fcFinoyQ1SwfHA05LL8KlDUC/KRGoZFzNU4hbJ4eWTdwjZ8y168QskFpBFUFEVNBE5Thm/KrMln4/BbflFjai7OAJfEWNZRE8qlOAAA=") calc(50vw - max(100vw, 960px, 98vh) / 2) 0 / max(100vw, 960px, 98vh) auto no-repeat;
+      }
+      #first img {
+        position: absolute; top: 0; left: 50vw; max-width: none; height: auto;
+        width: max(100vw, 960px, var(--w)); transform: translateX(-50%);
+      }
+    </style>
+    <!-- Visitor statistics (Umami, no cookies). Only counts on the live site, not on local copies. -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="01f7ec20-5c06-4991-98ac-9286f287bdac" data-domains="jasperblank.com,www.jasperblank.com"></script>
+    <script blocking="render" type="module" crossorigin src="/assets/index-z4equmio.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CMJXmATo.css">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/barlow-latin-400-normal-qiz4-Cze.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/barlow-latin-600-normal-DILqtrty.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/barlow-latin-700-normal-A9pxMQ4z.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2" crossorigin="">
   </head>
   <body>
+    <!-- Use the chosen theme's colours straight away, before the page script loads. -->
+    <script>try{var s=document.documentElement.style,c=localStorage.getItem("jb-frame"),f=localStorage.getItem("jb-scene-filter");if(c){s.setProperty("--frame",c);if(f)s.setProperty("--scene-filter",f)}else if(matchMedia("(prefers-color-scheme: dark)").matches){s.setProperty("--frame","hsl(210 14% 25%)");s.setProperty("--scene-filter","brightness(0.5) saturate(0.85)")}}catch(e){}</script>
+    <div id="first" aria-hidden="true">
+      <img src="/scene/far-small.webp" alt="" decoding="sync" fetchpriority="high" style="--w: 98vh" />
+      <img src="/scene/mid-small.webp" alt="" decoding="sync" style="--w: 96.667vh" />
+      <img src="/scene/near-small.webp" alt="" decoding="sync" style="--w: 98.519vh" />
+    </div>
     <div id="root"></div>
+    <!-- blocking="render": the browser keeps showing what was on screen (on a reload, the page as
+         it was) until this script has drawn the page, instead of showing a half-built frame. -->
   </body>
 </html>
 
