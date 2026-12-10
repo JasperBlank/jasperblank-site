@@ -11,7 +11,7 @@ import { MessageCircle, Send, CalendarClock, X } from "lucide-react";
 // bookingUrl: the public booking page of a calendar (a Google Calendar appointment schedule).
 //   While this is empty, the "plan a call" part is not shown.
 // ---------------------------------------------------------------------------------------------
-const web3formsKey = "";
+const web3formsKey = "dabfb874-cef6-435d-919e-c9ac162dc22e";
 const bookingUrl = "";
 
 const messageEndpoint = web3formsKey ? "https://api.web3forms.com/submit" : "";
