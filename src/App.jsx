@@ -287,10 +287,20 @@ function Scene({ full }) {
   fullRef.current = full;
   useEffect(() => {
     let raf = 0;
+    // On a phone the address bar slides away and back while scrolling, which changes the window's
+    // height. The scene is sized against the height with the bar away (100lvh), which stays the
+    // same, so the layers do not jump when the bar moves.
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none";
+    document.body.appendChild(probe);
+    let vh = 0;
+    const measure = () => {
+      vh = probe.offsetHeight || window.innerHeight;
+    };
+    measure();
     const draw = () => {
       raf = 0;
       const vw = window.innerWidth;
-      const vh = window.innerHeight;
       const room = Math.max(1, fullRef.current - vh);
       const p = Math.min(1, Math.max(0, window.scrollY / room));
       sceneLayers.forEach((l, i) => {
@@ -316,14 +326,19 @@ function Scene({ full }) {
         requestAnimationFrame(() => first.remove()),
       );
     window.addEventListener("scroll", ask, { passive: true });
-    window.addEventListener("resize", ask);
+    const resized = () => {
+      measure();
+      ask();
+    };
+    window.addEventListener("resize", resized);
     const ro = new ResizeObserver(ask); // the page gets taller or shorter when the grid reflows
     ro.observe(document.documentElement);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", ask);
-      window.removeEventListener("resize", ask);
+      window.removeEventListener("resize", resized);
       ro.disconnect();
+      probe.remove();
     };
   }, []);
   return (

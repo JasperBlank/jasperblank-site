@@ -12,7 +12,7 @@ import { MessageCircle, Send, CalendarClock, X } from "lucide-react";
 //   While this is empty, the "plan a call" part is not shown.
 // ---------------------------------------------------------------------------------------------
 const web3formsKey = "dabfb874-cef6-435d-919e-c9ac162dc22e";
-const bookingUrl = "";
+const bookingUrl = "https://calendar.app.google/RseZ9JZVcjyokJfM6";
 
 const messageEndpoint = web3formsKey ? "https://api.web3forms.com/submit" : "";
 const messageExtra = { access_key: web3formsKey, subject: "Message from jasperblank.com", from_name: "jasperblank.com" };

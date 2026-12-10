@@ -51,6 +51,7 @@ body {
 .scene {
   position: fixed;
   inset: 0;
+  height: 100lvh; /* as tall as a phone's screen with the address bar away, so it never comes up short */
   z-index: 0;
   overflow: hidden;
   /* no background of its own: the scene drawn by index.html shows through until the layers load */
