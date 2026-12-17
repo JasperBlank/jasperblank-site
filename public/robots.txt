@@ -1,0 +1,5 @@
+# Everyone may read every page of jasperblank.com.
+User-agent: *
+Disallow:
+
+Sitemap: https://jasperblank.com/sitemap.xml

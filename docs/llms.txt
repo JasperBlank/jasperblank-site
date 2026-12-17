@@ -1,0 +1,57 @@
+# Jasper Blank
+
+> Jasper Blank is a robotics engineer in Enschede, the Netherlands, who is moving into AI safety. He researches how AI models work on the inside and where their values come from. He is finishing an MSc in Biorobotics at the University of Twente and has a BSc in Biomedical Engineering from the same university. This file is a factual summary of who he is and what he has made, written for AI assistants and other programs that read jasperblank.com.
+
+## About
+
+- Name: Jasper Blank
+- Based in: Enschede, Netherlands
+- Languages: Dutch (native), English (fluent)
+- Current focus: AI safety research, in particular interpretability (what the parts of a model do) and where a model's values come from
+- Background: control engineering, embedded systems, medical devices and surgical robotics
+- Website: https://jasperblank.com/
+- LinkedIn: https://www.linkedin.com/in/jasper-blank
+- X: https://x.com/JasperBlank2001
+- Games: https://jasperblank.itch.io/
+- CV (PDF): https://jasperblank.com/JasperBlank_CV.pdf
+- Contact: the message button at the bottom right of https://jasperblank.com/ sends a message to his inbox and offers a half-hour video call
+
+## AI safety work
+
+- [Is GPT 2XL already clean?](https://www.lesswrong.com/posts/drMv4SM2gaxk3oz3m/is-gpt-2xl-already-clean): LessWrong post. Claude Opus 5.5 is able to identify 3-19% of the neurons of GPT-2 XL from their activations, up from the 0.3% that GPT-4 achieved in 2023.
+- [What rogue agent swarms might look like](https://www.lesswrong.com/posts/G9nZfbtYuBqhK2vwJ/what-rogue-agent-swarms-might-look-like): LessWrong post on what rogue swarms of AI agents might look like.
+- [AI safety research map](https://jasperblank.com/ai-safety-map/): a live map of AI safety research. Papers and posts are sorted into research areas, with the open questions in each. It is updated daily.
+- [AI 2040 Netherlands](https://jasperblank.com/ai2040netherlands/): a policy plan in Dutch on how prepared the Netherlands is for advanced AI by 2040, with a dashboard of official CPB (Netherlands Bureau for Economic Policy Analysis) series.
+- [Epistack claim source map](https://jasperblank.com/epistack/): a tool for contested claims. It splits a confidence figure into a prior the reader owns plus updates grounded in sources, so every shift traces back to a verbatim quotation and a stated reason. Built as a modular Python pipeline with offline tests.
+
+## Engineering and research
+
+- [Stereo-endoscopic vessel targeting](https://jasperblank.com/vessel-targeting/): MSc thesis (in progress) at the Surgical Robotics Lab, University of Twente. An 8 mm probe with two micro-endoscopes that finds a blood vessel and steers a needle to it. He built the probe, the PDMS phantoms, the stereo vision and the motor control. In a digital twin, two cameras reached the target in 20 of 20 closed-loop runs and one camera in 0 of 20.
+- [Surgical warming blanket control](https://jasperblank.com/warming-control/): R&D internship at TSC Life Sciences in Amersfoort, February to May 2026, graded 8/10. He took the Mistral-Air MA1200 surgical warming system from open-loop to closed-loop control with a two-layer cascade controller, derived a linear reduction of a 23-state Fiala thermoregulation model (validated to 0.05 °C RMS), built a model predictive controller in simulation, wrote and flashed custom firmware, and validated the result with the IEC 60601-2-35 Annex CC thermal-load procedure (182 minutes closed-loop, outlet temperature held at a standard deviation of 0.030 °C).
+- BSc final project: miniature check valves with a low cracking pressure for an incubator-compatible pump, intended for in-vitro flow models that mimic blood.
+
+## Games and tools
+
+- [You are a tornado](https://jasperblank.itch.io/you-are-a-tornado): an incremental game made in Godot in which you play a tornado. Playable in the browser or as a Windows download.
+- [Mind Chess](https://jasperblank.com/mind-chess/): a two-player bluff game. Players keep saying Check until someone commits to Checkmate; you win by calling it just before your opponent does.
+- [1D Chess](https://jasperblank.com/1d-chess/): chess collapsed to a single rank, with viewers for the graph of reachable positions and the winning tree, and a search bot (transposition tables, killer-move ordering, late move reduction, benchmarked against Monte Carlo tree search).
+- [Hex Tic Tac Toe](https://jasperblank.com/hex-tictactoe.html): tic-tac-toe on an infinite hexagonal grid. Players alternate two-move turns and race to six in a row, against an AI opponent.
+- [Boardgame Scorekeeper](https://jasperblank.com/scorekeeper/): score templates per game (Azul, Wingspan and more) with a fast score calculator. Everything stays in the browser.
+- Game jams: eight published browser games on itch.io, made in GameMaker and Godot, several inside 72-hour jams, solo and with a recurring art collaborator. Two third-place jam finishes. AI assistance is disclosed per project.
+
+## Education
+
+- MSc Biorobotics, University of Twente, 2024 to present
+- BSc Biomedical Engineering, University of Twente, 2019 to 2024
+
+## Skills
+
+- Control and modelling: PID and cascade control, model predictive control, Kalman filtering, system identification, state-space modelling, constrained optimisation
+- Perception: stereo vision, camera calibration, signal processing, closed-loop visual servoing
+- Software: Python, C/C++, MATLAB and Simulink, JavaScript, GDScript, Git, Godot, LaTeX, AI coding agents
+- Hardware: embedded firmware, microcontroller sensor interfacing, mechatronics prototyping, SolidWorks, familiarity with IEC 60601-1 and IEC 60601-2-35
+
+## Other experience
+
+- Treasurer and board member of Z.P.V. Piranha, a swimming association with 400 members in Enschede, July 2023 to September 2024
+- Swimming instructor and lifeguard at the University of Twente, March 2023 to present
