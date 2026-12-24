@@ -592,9 +592,9 @@ const FOTOS = { satelliet: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
    quiz gewoon door. Alleen voornamen en antwoorden gaan eroverheen.
    ===================================================================== */
 const SERVERS = window.QUIZ_SERVERS || [
-  "wss://broker.hivemq.com:8884/mqtt",
-  "wss://broker.emqx.io:8084/mqtt",
-  "wss://test.mosquitto.org:8081/mqtt",
+  ["wss://broker.hivemq.com:8884/mqtt"],
+  ["wss://broker.emqx.io:8084/mqtt"],
+  ["wss://public.cloud.shiftr.io:443/", "public", "public"],   // openbare inlog; poort 443 werkt ook op strenge wifi
 ];
 const KANAAL = "jb-famquiz-2026";
 const LETTERS = "ABCD";
@@ -685,8 +685,9 @@ function pakket(kop, inhoud) {
   return uit;
 }
 class Lijn {
-  constructor(url, luister, bijBericht, bijStatus) {
-    Object.assign(this, { url, luister, bijBericht, bijStatus, klaar: false, wacht: 600, gehoord: 0 });
+  constructor(server, luister, bijBericht, bijStatus) {
+    const [url, naam, woord] = [].concat(server);
+    Object.assign(this, { url, inlog: naam ? [...tekst(naam), ...tekst(woord)] : [], luister, bijBericht, bijStatus, klaar: false, wacht: 600, gehoord: 0 });
     this.open();
   }
   open() {
@@ -695,7 +696,7 @@ class Lijn {
     try { ws = new WebSocket(this.url, "mqtt"); } catch (e) { return this.later(); }
     this.ws = ws; this.buf = new Uint8Array(0); ws.binaryType = "arraybuffer";
     this.sinds = nu(); this.traag = setTimeout(() => this.weg(ws), 16000);
-    ws.onopen = () => ws.send(pakket(0x10, [...tekst("MQTT"), 4, 2, 0, 40, ...tekst("fq" + rnd(16))]));
+    ws.onopen = () => ws.send(pakket(0x10, [...tekst("MQTT"), 4, this.inlog.length ? 0xC2 : 2, 0, 40, ...tekst("fq" + rnd(16)), ...this.inlog]));
     ws.onmessage = e => { if (this.ws === ws) this.lees(new Uint8Array(e.data)); };
     ws.onclose = () => this.weg(ws);
   }
