@@ -93,6 +93,16 @@ const QUIZ = {
           weetje: "Een eerbetoon aan Dolly Parton.",
         },
         {
+          vraag: "Welk kerstliedje steeg dit jaar het hardst van alle nummers in de Top 2000, met 1600 plekken?",
+          keuzes: ["Flappie", "Last Christmas", "Driving Home for Christmas", "All I Want for Christmas Is You"],
+          weetje: "Van plek 1656 naar 56, na een oproep van Eva Jinek.",
+        },
+        {
+          vraag: "BLØF is opnieuw de Nederlandse artiest met de meeste nummers in de lijst. Hoeveel zijn het er?",
+          schat: 17, eenheid: "nummers", min: 0, max: 50,
+          weetje: "Sinds 2012 winnen ze die titel bijna elk jaar.",
+        },
+        {
           vraag: "De Top 2000 is er dit jaar voor de 28e keer. Hoe vaak stond ‘Bohemian Rhapsody’ op nummer 1?",
           schat: 23, eenheid: "keer", min: 0, max: 28,
           weetje: "Dit jaar meegeteld.",
@@ -101,7 +111,7 @@ const QUIZ = {
     },
     {
       naam: "Welk nummer is dit?",
-      uitleg: "Eerst drie intro’s, dan twee teksten die veel te vaak vertaald zijn.",
+      uitleg: "Eerst vier intro’s, dan twee teksten die veel te vaak vertaald zijn.",
       vragen: [
         {
           vraag: "Welk nummer is dit?", intro: true, yt: "dLl4PZtxia8",      // Eagles, Hotel California
@@ -114,6 +124,10 @@ const QUIZ = {
         {
           vraag: "Welk nummer is dit?", intro: true, yt: "Zi_XLOBDo_Y",      // Michael Jackson, Billie Jean
           keuzes: ["Billie Jean (Michael Jackson)", "Beat It (Michael Jackson)", "Another One Bites the Dust (Queen)", "Radar Love (Golden Earring)"],
+        },
+        {
+          vraag: "Welk nummer is dit?", intro: true, yt: "BMqZIFVYUXw",      // Guus Meeuwis & Vagant, Het is een nacht
+          keuzes: ["Het is een nacht (Guus Meeuwis)", "Zoutelande (BLØF)", "Bloed, zweet en tranen (André Hazes)", "Mag ik dan bij jou (Claudia de Breij)"],
         },
         {
           vraag: "Veel te vaak vertaald. Welk nummer is dit?",
@@ -142,9 +156,19 @@ const QUIZ = {
           weetje: "Hij haalde de laatste 32. Op 28 december speelt hij tegen Kevin Doets.",
         },
         {
+          vraag: "Voetballer Ron Vlaar uit Hensbroek was als verdediger bijna niet te passeren. Welke bijnaam kreeg hij?",
+          keuzes: ["Ron Beton", "Ron Graniet", "Ronnie de Rots", "De Muur van Hensbroek"],
+          weetje: "In 2014 werd hij met Oranje derde op het WK in Brazilië.",
+        },
+        {
           vraag: "Schaatsster Irene Schouten uit Hoogkarspel ging in 2022 naar de Spelen in Beijing. Met hoeveel gouden medailles kwam ze thuis?",
           keuzes: ["3", "1", "2", "4"],
           weetje: "Op de 3000 meter, de 5000 meter en de massastart.",
+        },
+        {
+          vraag: "Hardloopwedstrijd de Mijl van De Weere ging in januari niet door. Waardoor?",
+          keuzes: ["Sneeuw", "Storm", "Loslopende koeien", "Te weinig deelnemers"],
+          weetje: "Hij werd verzet naar Hemelvaartsdag.",
         },
         {
           vraag: "Sam Steltenpool won in juni de Ironman 70.3 in Hoorn: 1,9 km zwemmen, 90 km fietsen en een halve marathon. Hoeveel minuten deed hij erover?",
@@ -166,6 +190,16 @@ const QUIZ = {
           vraag: "Hussel de letters van DIK EMBLEM. Welke Westfriese plaats krijg je?",
           keuzes: ["Medemblik", "Enkhuizen", "Bovenkarspel", "Andijk"],
           weetje: "En van RHOON maak je Hoorn.",
+        },
+        {
+          vraag: "Drie letters is genoeg voor een dorp. Welk van deze vier ligt in Westfriesland?",
+          keuzes: ["Hem", "Urk", "Ens", "Epe"],
+          weetje: "Hem ligt vlak bij Venhuizen.",
+        },
+        {
+          vraag: "Hoeveel kilometer lang is de Westfriese Omringdijk?",
+          schat: 126, eenheid: "km", min: 0, max: 300,
+          weetje: "Hij loopt langs Enkhuizen, Hoorn, Alkmaar, Schagen en Medemblik.",
         },
         {
           vraag: "Waar ligt Enschede?",
@@ -196,9 +230,24 @@ const QUIZ = {
           weetje: "Om precies te zijn: 48,9 procent.",
         },
         {
+          vraag: "Welke partij werd in maart de grootste in de gemeente Medemblik?",
+          keuzes: ["Hart voor Medemblik", "VVD", "CDA", "GemeenteBelangen"],
+          weetje: "Met 8 van de 29 zetels.",
+        },
+        {
           vraag: "Voor ijsbaan De Westfries moest Toon Steltenpool de gemeenten overhalen om mee te betalen. Hoeveel waren dat er toen?",
           keuzes: ["13", "10", "7", "4"],
           weetje: "Door fusies zijn het er nu 7. Zelf schaatste Toon er maar één rondje.",
+        },
+        {
+          vraag: "In november werd Pieter van Maaren voorgedragen als burgemeester van Koggenland. Hoe kwam hij de raadszaal binnen?",
+          keuzes: ["Huppelend", "Op klompen", "Zingend", "Op de fiets"],
+          weetje: "Hij was er al sinds april 2025 waarnemend burgemeester.",
+        },
+        {
+          vraag: "Hoeveel verschillende partijen kwamen er in maart in de gemeenteraad van Hoorn?",
+          schat: 13, eenheid: "partijen", min: 1, max: 35,
+          weetje: "Samen verdelen ze 35 zetels.",
         },
       ],
     },
@@ -217,9 +266,24 @@ const QUIZ = {
           weetje: "Claude van ‘C’est la vie’ en Claude Monet.",
         },
         {
+          vraag: "Aan de haven van Hoorn kijken drie bronzen jongens uit over het water: Hajo, Padde en Rolf. Uit welk boek komen ze?",
+          keuzes: ["De scheepsjongens van Bontekoe", "Kruistocht in spijkerbroek", "De Kameleon", "Dik Trom"],
+          weetje: "Drie jongens uit Schellinkhout stonden er model voor.",
+        },
+        {
           vraag: "In 2005 werden er 24 schilderijen gestolen uit het Westfries Museum in Hoorn. In welk land doken ze jaren later op?",
           keuzes: ["Oekraïne", "Rusland", "Colombia", "Marokko"],
           weetje: "Vijf ervan kwamen in 2016 terug naar Hoorn.",
+        },
+        {
+          vraag: "Het Westfries Museum is dicht voor een grote verbouwing. Wat kan je er sinds dit najaar adopteren?",
+          keuzes: ["Een steunbalk", "Een schilderij", "Een harnas", "Een trap"],
+          weetje: "Het museum zoekt sponsors voor 96 balken.",
+        },
+        {
+          vraag: "In 2016 werd de oorlogsfilm ‘Dunkirk’ deels opgenomen op het IJsselmeer, bij Urk. Welke popster speelde erin mee?",
+          keuzes: ["Harry Styles", "Justin Timberlake", "Ed Sheeran", "Robbie Williams"],
+          weetje: "Het was zijn eerste grote filmrol.",
         },
       ],
     },
@@ -236,6 +300,16 @@ const QUIZ = {
           vraag: "Welk dier staat er drie keer in het wapen van Enkhuizen?",
           keuzes: ["Een haring", "Een koe", "Een zwaan", "Een paling"],
           weetje: "Alle drie met een kroontje.",
+        },
+        {
+          vraag: "Welke stormachtige punt van Zuid-Amerika is vernoemd naar een Westfriese stad?",
+          keuzes: ["Kaap Hoorn", "Kaap Enkhuizen", "Kaap Medemblik", "Kaap de Goede Hoop"],
+          weetje: "Willem Schouten uit Hoorn voer er in 1616 omheen.",
+        },
+        {
+          vraag: "De Hoornse kermis bestaat al eeuwen. Aan de hoeveelste editie was hij dit jaar toe?",
+          schat: 580, voor: "editie", min: 1, max: 1000, verschil: "edities",
+          weetje: "Het begon in 1446 als lappenmarkt.",
         },
         {
           vraag: "The Beatles speelden ooit in een veilinghal in Blokker. Wie van de vier was er niet bij?",
@@ -304,14 +378,6 @@ const PROEF = {
     keuzes: ["WOOOD", "BOOOM", "NOOOT", "EIKEL"], weetje: "Echt waar, met drie o’s." },
   { vraag: "Welke achternaam zoeken we? Jelle uit Obdam teelde de zwaarste voederbiet van de Kop van Noord-Holland, en Rob zong ‘Malle Babbe’.",
     keuzes: ["De Nijs", "Froger", "Hazes", "De Vries"] },
-  { vraag: "De Mijl van De Weere ging op 4 januari niet door. Waardoor?",
-    keuzes: ["Sneeuw", "Storm", "Hitte", "Te weinig deelnemers"], weetje: "Op Hemelvaartsdag ging hij alsnog door." },
-  { vraag: "Welke partij werd in maart de grootste in de gemeente Medemblik?",
-    keuzes: ["Hart voor Medemblik", "VVD", "CDA", "GemeenteBelangen"], weetje: "Met 8 zetels." },
-  { vraag: "Aan de hoeveelste editie was de Hoornse kermis dit jaar toe?",
-    schat: 580, min: 1, max: 1000 },
-  { vraag: "Hoeveel kilometer lang is de Westfriese Omringdijk?",
-    schat: 126, eenheid: "km", min: 0, max: 300 },
 */
 </script>
 
