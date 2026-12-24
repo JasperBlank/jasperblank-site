@@ -17,9 +17,11 @@
                  Hoe dichterbij, hoe meer punten.
    Prikken       foto, x en y. x loopt van 0 (links) tot 1 (rechts),
                  y van 0 (boven) tot 1 (onder).
-   Intro         intro: true. De tijd loopt pas als jij op Start drukt, en
-                 jij zet de muziek zelf aan. Of zet een mp3 naast dit
-                 bestand en geef de naam: audio: "hotel.mp3".
+   Intro         intro: true en yt: de 11 tekens achter watch?v= in het
+                 adres van een YouTube-video. Die speelt op de telefoon van
+                 de quizmaster, en de tijd loopt vanaf de eerste tonen.
+                 Heb je zelf een mp3, dan kan het ook uit de tv komen: zet
+                 hem naast dit bestand en geef de naam: audio: "hotel.mp3".
    Mag er altijd bij
                  weetje: "..."  verschijnt bij het antwoord
                  citaat: "..."  een stuk tekst bij de vraag
@@ -102,15 +104,15 @@ const QUIZ = {
       uitleg: "Eerst drie intro’s, dan twee teksten die veel te vaak vertaald zijn.",
       vragen: [
         {
-          vraag: "Welk nummer is dit?", intro: true, audio: "",      // speel af: Eagles, Hotel California
+          vraag: "Welk nummer is dit?", intro: true, yt: "dLl4PZtxia8",      // Eagles, Hotel California
           keuzes: ["Hotel California (Eagles)", "Stairway to Heaven (Led Zeppelin)", "Wish You Were Here (Pink Floyd)", "Jolene (Dolly Parton)"],
         },
         {
-          vraag: "Welk nummer is dit?", intro: true, audio: "",      // speel af: Billy Joel, Piano Man
+          vraag: "Welk nummer is dit?", intro: true, yt: "QwVjTlTdIDQ",      // Billy Joel, Piano Man
           keuzes: ["Piano Man (Billy Joel)", "Bohemian Rhapsody (Queen)", "Fix You (Coldplay)", "Avond (Boudewijn de Groot)"],
         },
         {
-          vraag: "Welk nummer is dit?", intro: true, audio: "",      // speel af: Michael Jackson, Billie Jean
+          vraag: "Welk nummer is dit?", intro: true, yt: "Zi_XLOBDo_Y",      // Michael Jackson, Billie Jean
           keuzes: ["Billie Jean (Michael Jackson)", "Beat It (Michael Jackson)", "Another One Bites the Dust (Queen)", "Radar Love (Golden Earring)"],
         },
         {
@@ -280,7 +282,7 @@ const PROEF = {
       uitleg: "Een intro en een tekst die te vaak vertaald is.",
       vragen: [
         {
-          vraag: "Welk nummer is dit?", intro: true, audio: "",      // speel af: Survivor, Eye of the Tiger
+          vraag: "Welk nummer is dit?", intro: true, yt: "btPJPFnesV4",      // Survivor, Eye of the Tiger
           keuzes: ["Eye of the Tiger (Survivor)", "The Final Countdown (Europe)", "Jump (Van Halen)", "Smoke on the Water (Deep Purple)"],
         },
         {
@@ -483,6 +485,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--goud);outline-o
 .metintro .kopregel{flex:1;display:flex;align-items:center;gap:3rem;min-height:0}
 .metintro .kopregel h1{flex:none}
 .metintro p{font-size:1.9rem;font-weight:600;color:#DCE4FF;margin-top:.6rem;text-wrap:balance}
+.qr{background:#fff;border-radius:1.2rem;flex:none}
+.qr svg{display:block;width:100%;height:100%}
+.metintro .qr{width:20rem;height:20rem;padding:1rem;margin-left:auto}
+.baasknop.aan::before{content:"";display:inline-block;width:.75em;height:.75em;border-radius:50%;background:#8DE0A6;margin-right:.45em}
+.laag{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(8,14,42,.95);padding:2rem}
+.kaartje{background:var(--room);color:var(--inkt);border-radius:1.4rem;padding:2.6rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3rem;align-items:center;max-width:76rem}
+.kaartje h2{font-size:3.4rem}
+.kaartje p{font-size:1.75rem;font-weight:500;margin-top:1rem;max-width:22em}
+.kaartje .rij{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.8rem}
+.kaartje .knop{font-size:1.4rem}
+.kaartje .knop.stil{color:var(--inkt);box-shadow:inset 0 0 0 2px rgba(19,26,58,.4)}
+.kaartje .qr{width:26rem;height:26rem;padding:1rem}
 /* schatten */
 .schat{display:grid;gap:2.6rem;min-height:0;height:100%}
 .schat.uit{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
@@ -564,6 +578,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--goud);outline-o
 .loep::after{top:50%;left:38px;right:38px;height:2px;margin-top:-1px}
 .m .knop{flex:none;width:100%}
 .m .knop[disabled]{opacity:1;background:transparent;color:var(--room);box-shadow:inset 0 0 0 2px rgba(255,246,227,.35)}
+/* quizmasterpagina */
+.baas{max-width:34rem;margin:0 auto}
+.baas .btekst{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:.75rem}
+.baas h1{font-size:2.2rem}
+.baas p{font-weight:500}
+.baas .hint{font-weight:700;color:var(--goud);margin-top:auto}
+.baas .hint a{color:inherit}
+.baas .antw{background:rgba(255,246,227,.1);border-radius:.8rem;padding:.6rem 1rem;font-weight:700;font-size:1.3rem;line-height:1.25}
+.baas .antw small{display:block;font-weight:600;font-size:.9rem;color:#C9D3F5}
+.baas .bstand{list-style:none;display:grid;gap:.35rem}
+.baas .bstand li{display:flex;justify-content:space-between;gap:1rem;font-weight:600;font-size:1.1rem;background:rgba(255,246,227,.08);border-radius:.6rem;padding:.4rem .9rem;font-variant-numeric:tabular-nums}
+.baas .video{position:relative;width:100%;aspect-ratio:16/9;min-height:200px;background:#000}
+.baas .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .los{position:fixed;left:50%;top:max(.6rem,env(safe-area-inset-top));transform:translateX(-50%);background:var(--inkt);color:var(--room);font-weight:600;font-size:.95rem;padding:.45rem 1rem;border-radius:2rem;box-shadow:0 2px 10px rgba(0,0,0,.4);z-index:9;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}.snip{display:none}}
 </style>
@@ -776,21 +803,21 @@ const LINK = location.href.split("#")[0];
 
 function hostStart(welke, oud) {
   geluid.start(); blijfWakker(); kiesQuiz(welke);
-  H = Object.assign({ code: nieuweCode(), n: 0, fase: "lobby", v: -1, sp: [], uit: [], kleur: 0, keuzes: null, goed: -1 }, oud || {}, { welke });
+  H = Object.assign({ code: nieuweCode(), sl: rnd(6), n: 0, fase: "lobby", v: -1, sp: [], uit: [], kleur: 0, keuzes: null, goed: -1 }, oud || {}, { welke });
   if (H.fase === "vraag" || H.fase === "lezen") { H.fase = "lezen"; H.sp.forEach(s => { s.a = null; }); }
   document.documentElement.className = "host";
   H.net = new Net(H.code, true, hostHoort, () => { zend(); lampje(); });
-  setInterval(zend, 2000);
+  setInterval(() => { zend(); baasLampje(); }, 2000);
   zetAdres("#host");
   if (H.fase === "lezen") lezen(); else tekenHost();
 }
 function onthoud() {
-  const { code, fase, v, sp, uit, kleur, keuzes, goed, welke } = H;
-  bewaar("fq-host", { code, fase, v, sp, uit, kleur, keuzes, goed, welke, aantal: V.length, toen: Date.now() });
+  const { code, sl, fase, v, sp, uit, kleur, keuzes, goed, welke } = H;
+  bewaar("fq-host", { code, sl, fase, v, sp, uit, kleur, keuzes, goed, welke, aantal: V.length, toen: Date.now() });
 }
 function zend() {
   H.n = Math.max(H.n + 1, Date.now());
-  const m = { n: H.n, f: H.fase, v: H.v, van: V.length, uit: H.uit }, q = vr();
+  const m = { n: H.n, f: H.fase, v: H.v, w: H.welke, van: V.length, uit: H.uit }, q = vr();
   if (q && H.fase !== "lobby" && H.fase !== "podium") m.q = { t: q.vraag, soort: q.soort, k: H.keuzes, foto: q.foto || null, citaat: q.citaat || null, intro: !!q.intro, duur: duur(q), dubbel: !!q.dubbel, ronde: q.ronde, uitleg: q.uitleg, rnr: q.rnr,
     schat: q.soort === "schat" ? { min: q.min, max: q.max, stap: q.stap, eenheid: q.eenheid, voor: q.voor, jaartal: q.jaartal, verschil: q.verschil } : null };
   if (H.fase === "vraag") { m.sinds = Math.round(nu() - H.t0); m.in = H.sp.filter(s => s.a).map(s => s.i); }
@@ -804,6 +831,13 @@ const zendStraks = () => { if (!straks) straks = setTimeout(() => { straks = 0; 
 
 function hostHoort(m) {
   if (m.t === "hoi") return zendStraks();
+  if (m.t === "baas") {                                  // de quizmastertelefoon
+    if (m.sl !== H.sl) return;
+    const nieuw = !baasEr(); H.baasT = nu();
+    if (nieuw) { geluid.plop(); sluitLaag(); baasLampje(); zendStraks(); }
+    if (m.f === H.fase && m.v === H.v) volgende();       // alleen een stap verder als hij hetzelfde ziet als wij
+    return;
+  }
   if (typeof m.i !== "string" || m.i.length > 24) return;
   if (m.t === "in") {
     if (!H.uit.includes(m.i) && !H.sp.some(s => s.i === m.i) && H.sp.length < 40) {
@@ -906,8 +940,29 @@ function opnieuw() {
 }
 document.addEventListener("keydown", e => {
   if (!H || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (document.querySelector(".laag")) { if (e.key === "Escape") sluitLaag(); return; }
   if ([" ", "Enter", "ArrowRight", "PageDown"].includes(e.key)) { e.preventDefault(); if (H.fase !== "podium") volgende(); }
 });
+
+/* ---------- quizmastertelefoon koppelen ---------- */
+const baasLink = () => `${LINK}#baas-${H.code}-${H.sl}`;
+const baasEr = () => !!H.baasT && nu() - H.baasT < 9000;
+const sluitLaag = () => document.querySelectorAll(".laag").forEach(l => l.remove());
+function baasLampje() {
+  const er = baasEr(), b = document.querySelector(".baasknop");
+  if (b) b.classList.toggle("aan", er);
+  if (H.baasWas !== er) { H.baasWas = er; if (H.fase === "lezen" && vr().intro) tekenHost(); }
+}
+function toonBaas() {
+  sluitLaag();
+  document.body.append(el("div.laag", { onclick(e) { if (e.target === e.currentTarget) sluitLaag(); } }, el("section.kaartje", {},
+    el("div", {}, el("h2", {}, "Voor de quizmaster"),
+      el("p", {}, "Scan deze code met je telefoon. Daarop zie je de antwoorden, speel je de intro’s af en ga je naar de volgende vraag."),
+      el("div.rij", {}, matchMedia("(pointer:fine)").matches && el("button.knop", { onclick() { window.open(baasLink(), "quizmaster", "width=480,height=860"); } }, "Open in een nieuw venster"),
+        el("button.knop.stil", { onclick: sluitLaag }, "Sluiten"))),
+    qrVak(baasLink()))));
+}
+function qrVak(adres) { const c = qrcode(0, "M"), d = el("div.qr"); c.addData(adres); c.make(); d.innerHTML = c.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); return d; }
 
 /* ---------- tekenen ---------- */
 const miniKnoppen = () => [
@@ -927,14 +982,13 @@ function tekenTeller() {
 }
 
 function tekenHost() {
-  const f = H.fase;
+  const f = H.fase; sluitLaag();
   app.replaceChildren(f === "lobby" ? tLobby() : f === "stand" ? tStand() : f === "podium" ? tPodium() : f === "ronde" ? tRonde() : vr().soort === "prik" ? tPrik() : vr().soort === "schat" ? tSchat() : tVraag());
-  if (f === "lobby") { tekenWei(); lampje(); }
+  if (f === "lobby") { tekenWei(); lampje(); baasLampje(); }
   tekenTeller();
 }
 function tLobby() {
   const lokaal = location.protocol === "file:";
-  const qr = el("div.qr"); if (!lokaal) { const c = qrcode(0, "M"); c.addData(LINK + "#" + H.code); c.make(); qr.innerHTML = c.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
   return el("main.lobby", {},
     svg(`<svg class="land" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <circle cx="820" cy="116" r="100" fill="#F6B93B"/>
@@ -949,9 +1003,9 @@ function tLobby() {
         lokaal ? el("p.uitleg", {}, "Dit bestand staat nog op je computer. Zet het online, dan kunnen telefoons meedoen.")
                : el("p.uitleg", {}, "Scan de code, of ga naar ", el("b", {}, ADRES), " en vul in:"),
         el("div.code", {}, H.code)),
-      !lokaal && qr),
+      !lokaal && qrVak(LINK + "#" + H.code)),
     el("div.wei"),
-    el("div.onder", {}, el("p.teller"), el("span.mini", {}, el("i.stip.uit"), "Verbinden…"), ...miniKnoppen(), verder("Start")));
+    el("div.onder", {}, el("p.teller"), el("span.mini", {}, el("i.stip.uit"), "Verbinden…"), !lokaal && el("button.mini.baasknop", { onclick(e) { e.currentTarget.blur(); toonBaas(); } }, "Quizmastertelefoon"), ...miniKnoppen(), verder("Start")));
 }
 function tekenWei() {
   const w = document.querySelector(".wei"); if (!w) return;
@@ -970,7 +1024,12 @@ function tVraag() {
   const q = vr(), open = H.fase === "vraag", na = H.fase === "antwoord", kort = q.vraag.length < 80;
   const kopje = el(kort ? "h1.kort" : "h1", {}, net(q.vraag));
   const eq = aan => el(aan ? "div.eq.aan" : "div.eq", { "aria-hidden": "true" }, Array.from({ length: 7 }, () => el("i"))), cit = q.citaat && el("p.citaat", {}, net(q.citaat));
-  if (H.fase === "lezen" && q.intro) return el("main.h", {}, balk(), el("div.vraagvak.lezen.metintro", {}, el("div.kopregel", {}, eq(false), el("div", {}, kopje, el("p", {}, q.audio ? "Druk op Start, dan begint het intro." : "Quizmaster: druk op Start en zet meteen het intro aan.")))), el("footer.voet", {}, el("p.links.teller", {}, "Hoe sneller je het herkent, hoe meer punten."), verder("Start")));
+  if (H.fase === "lezen" && q.intro) {
+    const er = H.baasWas = baasEr(), scan = !q.audio && !er && !!q.yt;
+    return el("main.h", {}, balk(), el("div.vraagvak.lezen.metintro", {}, el("div.kopregel", {}, eq(false), el("div", {}, kopje,
+        el("p", {}, q.audio ? "Druk op Start, dan begint het intro." : er ? "Luister goed. De quizmaster zet zo de muziek aan." : scan ? "Quizmaster: scan de code met je telefoon. Daarop speel je het intro af en de tijd loopt vanzelf mee." : "Quizmaster: druk op Start en zet meteen het intro aan.")), scan && qrVak(baasLink()))),
+      el("footer.voet", {}, el("p.links.teller", {}, scan ? "Of zet het nummer zelf aan en druk op Start." : "Hoe sneller je het herkent, hoe meer punten."), verder("Start")));
+  }
   if (H.fase === "lezen") return el("main.h", {}, balk(), el(cit ? "div.vraagvak.lezen.metcitaat" : "div.vraagvak.lezen", {}, kopje, cit), el("footer.voet", {}, el("p.links.teller", {}, "Even lezen, dan komen de antwoorden."), verder("Door")));
   const vakken = H.keuzes.map((t, i) => {
     const wie = H.sp.filter(s => s.a && s.a.k === i);
@@ -1133,11 +1192,14 @@ function spelerTik() {
     if (over <= 0 && !P.vast) { if (P.prik) kies({ x: P.prik.x, y: P.prik.y }); else if (P.gok != null) kies({ w: P.gok }); else { P.vast = true; tekenSpeler(); } }
     if (P.keus && !P.binnen && t - P.laatsteA > 900) stuurAntwoord();
   }
-  const los = P.gezien && t - P.gezien > 6500, bord = document.querySelector(".los");
+  bewaakLijn(P);
+  if (!S && !P.lang && t - P.begin > 12000) { P.lang = true; P.sleutel = ""; tekenSpeler(); }
+}
+function bewaakLijn(X) {
+  const t = nu(), los = X.gezien && t - X.gezien > 6500, bord = document.querySelector(".los");
   if (los && !bord) document.body.append(el("div.los", {}, "Verbinding kwijt, even geduld…"));
   if (!los && bord) bord.remove();
-  if (los && t - P.laatsteVers > 6000) { P.laatsteVers = t; P.net.vers(); }
-  if (!S && !P.lang && t - P.begin > 12000) { P.lang = true; P.sleutel = ""; tekenSpeler(); }
+  if (los && t - X.laatsteVers > 6000) { X.laatsteVers = t; X.net.vers(); }
 }
 function kies(keus) {
   if (P.vast) return;
@@ -1231,6 +1293,79 @@ function mUitslag(me) {
 const mEind = me => el(`main.m.vol${me.r === 1 ? ".goed" : ""}`, {}, schaap(KLEUREN[me.k], me.r === 1), el("h1", {}, me.r === 1 ? "Gewonnen!" : `Je bent ${me.r}e`), el("p.pnt", {}, getal(me.s)), el("p", {}, "punten"));
 
 /* =====================================================================
+   QUIZMASTERPAGINA: op de telefoon van de quizmaster, of in een tweede
+   venster naast de tv. Toont de antwoorden, speelt de intro's af via
+   YouTube en vraagt het grote scherm om de volgende stap.
+   ===================================================================== */
+let B = null;
+function baasStart(code, sl) {
+  blijfWakker(); document.title = "Quizmaster";
+  B = { code, sl, S: null, w: "", n: 0, gezien: 0, begin: nu(), wil: null, laatste: 0, hart: -1e9, laatsteVers: 0, knop: "", video: "", yt: null, fout: false,
+    boven: el("div.btekst"), midden: el("div", { hidden: true }), onder: el("div") };
+  B.net = new Net(code, false, baasHoort, nieuw => { if (nieuw) { B.net.stuur({ t: "hoi" }); B.hart = -1e9; } });
+  app.replaceChildren(el("main.m.baas", {}, B.boven, B.midden, B.onder));
+  setInterval(baasTik, 100); tekenBaas();
+}
+function baasHoort(m) {
+  if (!m.n || m.n <= B.n || !Array.isArray(m.sp)) return;
+  B.n = m.n; B.S = m; B.gezien = nu();
+  if (m.w !== B.w) { B.w = m.w; kiesQuiz(m.w); if (V.some(q => q.yt)) ytApi().catch(() => {}); }
+  if (B.wil && (B.wil.f !== m.f || B.wil.v !== m.v)) B.wil = null;
+  tekenBaas();
+}
+function baasStap() {                                    // vraag om de volgende stap, tot het grote scherm hem zet
+  if (!B.S || B.wil) return;
+  B.wil = { f: B.S.f, v: B.S.v, sinds: nu() }; B.laatste = -1e9; baasTik();
+}
+function baasTik() {
+  const t = nu();
+  if (t - B.hart > 3000) { B.hart = t; B.net.stuur({ t: "baas", sl: B.sl }); }
+  if (B.wil && t - B.wil.sinds > 10000) B.wil = null;
+  if (B.wil && t - B.laatste > 500) { B.laatste = t; B.net.stuur({ t: "baas", sl: B.sl, f: B.wil.f, v: B.wil.v }); }
+  if (B.yt && B.S.f === "lezen") {                       // muziek begonnen? dan begint de tijd
+    let loopt = false; try { loopt = B.yt.getPlayerState() === 1 && B.yt.getCurrentTime() > .05; } catch (e) {}
+    if (loopt) baasStap();
+  }
+  bewaakLijn(B);
+  if (!B.S && !B.lang && t - B.begin > 12000) { B.lang = true; tekenBaas(); }
+}
+const goedVan = q => q.soort === "prik" ? q.plek || "zie de foto" : q.soort === "schat" ? waarde(q, q.schat) : q.keuzes[0];
+function tekenBaas() {
+  const S = B.S;
+  if (!S) return B.boven.replaceChildren(el("h1", {}, B.lang ? "Geen quiz gevonden" : "Momentje…"), el("p", {}, B.lang ? `Staat quiz ${B.code} nog open op het grote scherm? Scan anders de code opnieuw.` : `We zoeken quiz ${B.code}.`));
+  const f = S.f, q = S.v >= 0 ? V[S.v] : null, n = S.sp.length, luister = f === "lezen" && q.intro;
+  const kop = rechts => el("div.kopje", {}, el("b", {}, f === "lobby" || f === "podium" ? Q.titel : `Vraag ${S.v + 1} van ${V.length}`), el("span", {}, rechts || ""));
+  const hint = !luister ? null : q.audio ? "Druk op Start, dan speelt de tv het intro." : !q.yt ? "Druk op Start en zet meteen het nummer aan." : !B.fout ? "Tik op de video. De tijd loopt vanaf de eerste tonen." : ["De video doet het hier niet. Zet het nummer zelf aan (", el("a", { href: "https://www.youtube.com/watch?v=" + q.yt, target: "_blank", rel: "noopener" }, "open YouTube"), ") en druk op Start."];
+  B.boven.replaceChildren(...[].concat(
+    f === "lobby" ? [kop("Code " + B.code), el("h1", {}, !n ? "Nog niemand" : n === 1 ? "1 speler" : n + " spelers"), el("p", {}, n ? lijstVan(S.sp.map(s => s.n)) : "Laat iedereen de code op het grote scherm scannen.")]
+    : f === "ronde" ? [kop(), el("h1", {}, `Ronde ${q.rnr}: ${q.ronde}`), q.uitleg && el("p", {}, q.uitleg)]
+    : f === "stand" ? [kop("Tussenstand"), el("ol.bstand", {}, S.sp.slice(0, 10).map(s => el("li", {}, el("span", {}, `${s.r}. ${s.n}`), el("span", {}, getal(s.s)))))]
+    : f === "podium" ? [kop(), el("h1", {}, "Klaar!"), el("p", {}, "De winnaar staat op het grote scherm.")]
+    : [kop(f === "vraag" ? `${(S.in || []).length} van ${n} binnen` : q.dubbel ? "Telt dubbel" : ""), el("p.q", {}, net(q.vraag)), q.citaat && el("p.citaat", {}, net(q.citaat)),
+       el("p.antw", {}, el("small", {}, "Antwoord"), goedVan(q)), q.weetje && el("p", {}, net(q.weetje)), hint && el("p.hint", {}, hint)]).filter(Boolean));
+  const naam = f === "lobby" ? (n ? "Start" : "") : f === "ronde" ? "Door" : f === "lezen" ? (luister ? (q.yt && !q.audio && !B.fout ? "Start zonder video" : "Start") : "Door") : f === "vraag" ? "Tijd is om" : f === "antwoord" ? (S.v === V.length - 1 ? "Wie heeft er gewonnen?" : "Tussenstand") : f === "stand" ? "Volgende vraag" : "";
+  if (naam !== B.knop) { B.knop = naam; B.onder.replaceChildren(...(naam ? [el(naam === "Start zonder video" ? "button.knop.stil" : "button.knop", { onclick: baasStap }, naam)] : [])); }
+  const video = q && q.intro && q.yt && !q.audio && ["lezen", "vraag", "antwoord"].includes(f) ? S.v + "|" + q.yt : "";
+  if (video !== B.video) { B.video = video; zetVideo(video && q.yt); }
+}
+let ytBelofte = null;
+function ytApi() {
+  return ytBelofte = ytBelofte || new Promise((goed, fout) => {
+    const mis = () => { ytBelofte = null; fout(new Error("YouTube laadt niet")); }, wekker = setTimeout(mis, 12000);
+    window.onYouTubeIframeAPIReady = () => { clearTimeout(wekker); goed(window.YT); };
+    document.head.append(el("script", { src: "https://www.youtube.com/iframe_api", onerror() { clearTimeout(wekker); mis(); } }));
+  });
+}
+function zetVideo(id) {
+  if (B.yt) { try { B.yt.destroy(); } catch (e) {} }
+  B.yt = null; B.fout = false; B.midden.replaceChildren(); B.midden.hidden = !id;
+  if (!id) return;
+  const plek = el("div"), beurt = B.video, mis = () => { if (B.video === beurt) { B.fout = true; tekenBaas(); } };
+  B.midden.append(el("div.video", {}, plek));
+  ytApi().then(YT => { if (B.video === beurt) B.yt = new YT.Player(plek, { width: "100%", height: "100%", videoId: id, playerVars: { playsinline: 1, rel: 0, origin: location.origin }, events: { onError: mis } }); }).catch(mis);
+}
+
+/* =====================================================================
    BEGIN
    ===================================================================== */
 function tekenBegin(code, fout) {
@@ -1252,6 +1387,7 @@ function keurVragen() {
   return V.map((q, i) => {
     const w = `Vraag ${i + 1}${q.ronde ? " (" + q.ronde + ")" : ""}`, g = x => typeof x === "number";
     if (!q.vraag) return `${w} heeft geen tekst.`;
+    if (q.yt && !/^[\w-]{11}$/.test(q.yt)) return `${w}: yt moet de 11 tekens achter watch?v= zijn.`;
     if (q.soort === "prik") return g(q.x) && g(q.y) ? "" : `${w} mist x of y.`;
     if (q.soort === "schat") return g(q.schat) && g(q.min) && g(q.max) && q.min < q.max && q.schat >= q.min && q.schat <= q.max ? "" : `${w}: min, max of schat klopt niet.`;
     return Array.isArray(q.keuzes) && q.keuzes.length >= 2 && q.keuzes.length <= 4 ? "" : `${w} heeft 2, 3 of 4 keuzes nodig.`;
@@ -1274,6 +1410,8 @@ function begin() {
   document.title = QUIZ.titel;
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.toLowerCase() === "host") return tekenHostBegin();
+  const baas = /^baas-([a-z]{4})-([a-z0-9]{6})$/i.exec(h);
+  if (baas) return baasStart(baas[1].toUpperCase(), baas[2].toLowerCase());
   const code = /^[a-z]{4}$/i.test(h) ? h.toUpperCase() : "", oud = code && lees("fq-" + code);
   if (oud && oud.naam) return spelerStart(code, oud.naam);
   tekenBegin(code, "");
@@ -1281,10 +1419,11 @@ function begin() {
 window.addEventListener("hashchange", () => location.reload());
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
-  if (H || P) blijfWakker();
-  if (P && P.gezien && nu() - P.gezien > 4500) { P.laatsteVers = nu(); P.net.vers(); }
+  if (H || P || B) blijfWakker();
+  const X = P || B;
+  if (X && X.gezien && nu() - X.gezien > 4500) { X.laatsteVers = nu(); X.net.vers(); }
 });
-window.addEventListener("online", () => { const n = (H || P || {}).net; if (n) n.vers(); });
+window.addEventListener("online", () => { const n = (H || P || B || {}).net; if (n) n.vers(); });
 begin();
 </script>
 </body>
