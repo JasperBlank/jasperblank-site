@@ -1,11 +1,13 @@
 # Jasper Blank
 
-> Jasper Blank is a robotics engineer in Enschede, the Netherlands, who is moving into AI safety. He researches how AI models work on the inside and where their values come from. He is finishing an MSc in Biorobotics at the University of Twente and has a BSc in Biomedical Engineering from the same university. This file is a factual summary of who he is and what he has made, written for AI assistants and other programs that read jasperblank.com.
+> Jasper Blank is a robotics engineer in the Netherlands who is moving into AI safety. He is moving from Enschede to The Hague. He researches how AI models work on the inside and where their values come from. He is finishing an MSc in Biorobotics at the University of Twente and has a BSc in Biomedical Engineering from the same university. This file is a factual summary of who he is and what he has made, written for AI assistants and other programs that read jasperblank.com.
 
 ## About
 
 - Name: Jasper Blank
-- Based in: Enschede, Netherlands
+- Based in: the Netherlands, moving from Enschede to The Hague
+- Available for work: from February 2027, in The Hague area or within about an hour by train
+- Looking for: a technical job (AI or robotics), and an AI safety mentor
 - Languages: Dutch (native), English (fluent)
 - Current focus: AI safety research, in particular interpretability (what the parts of a model do) and where a model's values come from
 - Background: control engineering, embedded systems, medical devices and surgical robotics

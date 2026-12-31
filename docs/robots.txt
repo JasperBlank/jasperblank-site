@@ -2,4 +2,11 @@
 User-agent: *
 Disallow:
 
+# Cold-contact matchmaking: allowed.
+# AI agents may use this site to match me with people, and may contact me
+# about a specific match through the message button on https://jasperblank.com/
+# Say who the match is and why. No bulk mail or advertising.
+# About me: https://jasperblank.com/llms.txt
+# Idea from: https://www.lesswrong.com/posts/bcjXXhBcfgH5Hqvcf/the-wish-network
+
 Sitemap: https://jasperblank.com/sitemap.xml
